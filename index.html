@@ -115,7 +115,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 </div>
 
 <style>
-#rev{position:absolute;left:0;right:0;top:40%;z-index:3;text-align:center;padding:0 24px;pointer-events:none}
+#rev{position:absolute;left:0;right:0;top:30%;z-index:5;text-align:center;padding:0 24px;pointer-events:none}
 #rev .reel{height:56px;overflow:hidden;font-size:clamp(34px,11vw,46px);line-height:56px}
 #rev .reel span{display:block;transition:color .2s}
 #rev .pts{font-weight:700;font-size:15px;margin-top:4px;opacity:0;transition:.4s}
@@ -342,9 +342,10 @@ function finish(a){
   if(n<spins||(pick.t&&(n-1)%5!==stopAt))return setTimeout(spin,40+n*n*.6);
   if(!pick.t){reel.textContent="Time's up";reel.style.color='#9a94bd'}
   land(pick,q)};
- spin();
+ setTimeout(()=>{$('card').classList.remove('on');setTimeout(spin,250)},450);
 }
 function land(p,q){
+ $('card').classList.remove('on');
  fx(p.t);S.score+=p.pts;hud();climb(S.score*10);
  markPlayed(S.cat,{score:S.score,picks:S.picks.map(x=>({q:x.q,name:x.name,pct:x.pct,pts:x.pts,tk:x.t?x.t.k:null})),done:S.i>=4});
  $('ptsL').innerHTML=p.t?(p.pct>=12?`<span style="color:${p.t.c}">+${p.pts}</span> · ${pc(p.pct)} said ${esc(p.name)} too`:`<span style="color:${p.t.c}">+${p.pts}</span> · only ${pc(p.pct)} said ${esc(p.name)}`):'+0 · no answer locked in';
