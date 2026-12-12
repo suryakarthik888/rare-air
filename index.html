@@ -116,7 +116,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 
 <style>
 #rev{position:absolute;left:0;right:0;top:30%;z-index:5;text-align:center;padding:0 24px;pointer-events:none}
-#rev .reel{height:56px;overflow:hidden;font-size:clamp(34px,11vw,46px);line-height:56px}
+#rev .reel{height:56px;overflow:hidden;font-size:clamp(20px,6.2vw,32px);line-height:56px;white-space:nowrap}
 #rev .reel span{display:block;transition:color .2s}
 #rev .pts{font-weight:700;font-size:15px;margin-top:4px;opacity:0;transition:.4s}
 #rev .crowd{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;opacity:0;transition:.4s .15s}
@@ -191,11 +191,11 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 <script>
 {
 const TIERS=[
- {k:'legendary',n:'Legendary',p:100,c:'#ffc53d',min:0,e:'🟨'},
- {k:'veryrare',n:'Very rare',p:80,c:'#b07cff',min:.6,e:'🟪'},
- {k:'rare',n:'Rare',p:50,c:'#4f95ff',min:2,e:'🟦'},
- {k:'uncommon',n:'Uncommon',p:25,c:'#3ddc97',min:5,e:'🟩'},
- {k:'common',n:'Common',p:10,c:'#cfcbe6',min:12,e:'⬜'}];
+ {k:'legendary',n:'Maalik! 🙇',p:100,c:'#ffc53d',min:0,e:'🟨'},
+ {k:'veryrare',n:'Insaan ho na?',p:80,c:'#b07cff',min:.6,e:'🟪'},
+ {k:'rare',n:'Bahut badhiya!',p:50,c:'#4f95ff',min:2,e:'🟦'},
+ {k:'uncommon',n:'Achha wala hai',p:25,c:'#3ddc97',min:5,e:'🟩'},
+ {k:'common',n:'Sabko yahi pata hai',p:10,c:'#cfcbe6',min:12,e:'⬜'}];
 const tierOf=pct=>[...TIERS].reverse().find(t=>pct>=t.min)||TIERS[0];
 const CATS=[
  {k:'bollywood',n:'Bollywood',e:'🎬',qs:[
