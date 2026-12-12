@@ -239,6 +239,7 @@ const KEY='rareair.v2';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
 const save=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const played=()=>load().played||{};
+if(new URLSearchParams(location.search).has('reset')){try{const k=load();delete k.played;save(k);history.replaceState(null,'',location.pathname)}catch(e){}}
 function markPlayed(k,rec){const s=load();s.played=s.played||{};s.played[k]=rec;save(s)}
 
 /* ---------- leaderboard (Supabase) ---------- */
