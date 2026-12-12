@@ -337,11 +337,19 @@ function finish(a){
  $('in').disabled=true;$('go').disabled=true;$('card').classList.remove('late');document.activeElement&&document.activeElement.blur();
  const q=curQ(),pick=a?{q:q.q,name:a.name,pct:a.pct,t:a.t,pts:a.t.p}:{q:q.q,name:null,pct:0,t:null,pts:0};
  S.picks[S.i]=pick;
- const reel=$('tier'),seq=TIERS.slice().reverse(),stopAt=pick.t?seq.indexOf(pick.t):-1,spins=pick.t?8+stopAt*3:6;let n=0;
+ const reel=$('tier'),seq=TIERS.slice().reverse(),stopAt=pick.t?seq.indexOf(pick.t):-1;
  $('ptsL').textContent='';$('crowd').innerHTML='';
- const spin=()=>{const t=seq[n%5];reel.textContent=t.n;reel.style.color=t.c;n++;
-  if(n<spins||(pick.t&&(n-1)%5!==stopAt))return setTimeout(spin,40+n*n*.6);
+ // slot-machine timing: very fast ticks, then ease out and land on the tier
+ const T=pick.t?1800+stopAt*400:1600,delays=[];let acc=0;
+ while(acc<T){const p=acc/T,d=26+300*p*p*p;delays.push(d);acc+=d}
+ const off=pick.t?((stopAt-(delays.length-1))%5+5)%5:0;
+ let n=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const spin=()=>{const t=seq[(n+off)%5];reel.textContent=t.n;reel.style.color=t.c;
+  const d=delays[n]||0;n++;
+  if(!still&&reel.animate)reel.animate([{transform:'translateY(-70%)',opacity:.35,filter:'blur(1.5px)'},{transform:'none',opacity:1,filter:'none'}],{duration:Math.min(d*.9,160),easing:'ease-out'});
+  if(n<delays.length)return setTimeout(spin,d);
   if(!pick.t){reel.textContent="Time's up";reel.style.color='#9a94bd'}
+  else if(!still&&reel.animate)reel.animate([{transform:'translateY(-35%) scale(1.15)'},{transform:'translateY(6%) scale(.97)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
   land(pick,q)};
  setTimeout(()=>{$('card').classList.remove('on');setTimeout(spin,250)},450);
 }
